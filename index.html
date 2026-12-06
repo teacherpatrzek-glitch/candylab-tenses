@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammar Candy Lab – English Tenses</title>
+<style>
+:root{
+  --navy:#12233f;
+  --teal:#13a8ad;
+  --cyan:#2cc9d3;
+  --yellow:#ffd54a;
+  --orange:#ff8a3d;
+  --purple:#7b61ff;
+  --pink:#ff5f9e;
+  --green:#41b883;
+  --red:#ef5b5b;
+  --paper:#fffdf6;
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --shadow:0 12px 30px rgba(18,35,63,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter, ui-rounded, "Avenir Next", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(44,201,211,.13), transparent 22%),
+    radial-gradient(circle at 92% 10%, rgba(255,213,74,.15), transparent 22%),
+    linear-gradient(180deg,#f7fbff 0%,#fffdf7 55%,#f8fbff 100%);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{
+  background:
+   linear-gradient(135deg,rgba(18,35,63,.98),rgba(22,67,103,.96)),
+   var(--navy);
+  color:#fff;
+  padding:24px 18px 22px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 10px 24px rgba(18,35,63,.18);
+}
+.hero{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:center;
+}
+.brand h1{
+  margin:0;
+  font-size:clamp(28px,5vw,56px);
+  letter-spacing:-1.5px;
+  line-height:1;
+}
+.brand .stripe{
+  display:inline-block;
+  background:var(--yellow);
+  color:var(--navy);
+  padding:6px 12px;
+  transform:rotate(-1deg);
+  border-radius:10px;
+  margin-top:8px;
+  font-weight:900;
+}
+.brand p{margin:8px 0 0;color:#d9ecf7;font-weight:650}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.control-btn{
+  border:none;
+  color:#fff;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);
+  padding:12px 15px;
+  border-radius:14px;
+  font-weight:800;
+  backdrop-filter:blur(8px);
+}
+.control-btn:hover{background:rgba(255,255,255,.2)}
+.tabs{
+  max-width:1200px;
+  margin:16px auto 0;
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding-bottom:2px;
+  scrollbar-width:thin;
+}
+.tab{
+  border:none;
+  white-space:nowrap;
+  padding:11px 15px;
+  border-radius:999px;
+  font-weight:900;
+  color:#fff;
+  background:#21415f;
+  border:2px solid rgba(255,255,255,.1);
+}
+.tab.active{background:var(--yellow);color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+main{max-width:1200px;margin:0 auto;padding:24px 18px 70px}
+section{display:none;animation:fade .28s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{
+  background:rgba(255,255,255,.96);
+  border:1px solid #e8eef4;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+.tension-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin:18px 0;
+}
+.form-card{position:relative;overflow:hidden}
+.form-card::before{
+ content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--accent,var(--teal))
+}
+.form-card h3{margin:0 0 12px;font-size:22px}
+.pattern{
+  display:inline-block;
+  font-weight:950;
+  background:#f4f8fb;
+  border:1px dashed #b6c4d2;
+  padding:8px 10px;
+  border-radius:11px;
+  margin-bottom:9px;
+}
+.example{
+  margin:7px 0 0;
+  background:#fbfcfe;
+  padding:10px 12px;
+  border-radius:12px;
+  border-left:4px solid var(--accent,var(--teal));
+}
+.tense-header{
+ display:grid;
+ grid-template-columns:1fr auto;
+ gap:18px;
+ align-items:center;
+ margin-bottom:16px;
+}
+.badge{
+ display:inline-flex;align-items:center;gap:8px;
+ background:var(--yellow);color:var(--navy);
+ padding:8px 12px;border-radius:999px;font-weight:950;
+}
+.tense-title{font-size:clamp(32px,5vw,54px);margin:8px 0 5px;line-height:1}
+.german-hint{color:var(--muted);font-weight:700}
+.icon-bubble{
+ width:92px;height:92px;border-radius:25px;
+ display:grid;place-items:center;
+ font-size:44px;background:linear-gradient(145deg,#fff,#edf8fb);
+ border:2px solid #d5edf0;box-shadow:var(--shadow)
+}
+.practice{
+ margin-top:18px;
+ display:grid;
+ grid-template-columns:1.35fr .65fr;
+ gap:16px;
+}
+.question-box h3{margin:0 0 8px}
+.qtext{font-size:22px;font-weight:850;margin:10px 0 16px}
+.answer-row{display:flex;gap:10px}
+.answer-row input,.verb-input{
+ flex:1;border:2px solid #cbd6e1;background:#fff;
+ border-radius:14px;padding:13px 14px;outline:none;
+}
+.answer-row input:focus,.verb-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(19,168,173,.12)}
+.primary{
+ border:none;background:var(--navy);color:#fff;font-weight:900;
+ border-radius:14px;padding:13px 16px;box-shadow:0 5px 0 #081321;
+}
+.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #081321}
+.secondary{
+ border:none;background:var(--yellow);color:var(--navy);font-weight:900;
+ border-radius:14px;padding:13px 16px;
+}
+.feedback{min-height:28px;margin-top:12px;font-weight:850}
+.good{color:#168357}.bad{color:#d84646}
+.tip h3{margin-top:0}
+.tip ul{padding-left:20px;margin-bottom:0}
+.tip li{margin:8px 0}
+.journey{
+ display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start;
+}
+.jar-card{position:sticky;top:185px}
+.jar-title{font-size:23px;font-weight:950;text-align:center;margin:0 0 10px}
+.jar-wrap{position:relative;width:230px;height:290px;margin:auto}
+.jar-lid{
+ position:absolute;top:5px;left:45px;width:140px;height:30px;background:#a7b3bd;
+ border:4px solid #64717c;border-radius:13px 13px 7px 7px;z-index:4
+}
+.jar{
+ position:absolute;top:28px;left:20px;width:190px;height:240px;
+ border:7px solid #78909c;border-top-width:5px;
+ border-radius:22px 22px 60px 60px;
+ background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(203,239,249,.42));
+ overflow:hidden;box-shadow:inset 0 0 28px rgba(44,201,211,.12)
+}
+.jar::after{
+ content:"ENGLISH CANDY";position:absolute;left:20px;right:20px;top:76px;
+ text-align:center;font-weight:1000;color:#345;transform:rotate(-4deg);
+ background:rgba(255,213,74,.8);border:2px solid #fff;padding:6px;border-radius:9px
+}
+.candy{
+ position:absolute;width:34px;height:24px;border-radius:50%;
+ display:grid;place-items:center;font-size:21px;
+ animation:drop .55s cubic-bezier(.2,.8,.2,1) both;
+ filter:drop-shadow(0 3px 2px rgba(0,0,0,.16));
+}
+@keyframes drop{from{transform:translateY(-180px) rotate(0deg);opacity:.2}to{transform:translateY(0) rotate(360deg);opacity:1}}
+.jar.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(7px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.score{
+ text-align:center;font-weight:1000;font-size:30px;color:var(--navy);
+ margin-top:2px
+}
+.score small{display:block;font-size:14px;color:var(--muted);font-weight:800}
+.quiz-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px
+}
+.quiz-head h2{margin:0;font-size:32px}
+.pill{background:#edf6ff;color:#21415f;padding:8px 11px;border-radius:999px;font-weight:850}
+.verb-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0
+}
+.verb-label{font-size:13px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.7px}
+.big-word{
+ font-size:42px;font-weight:1000;color:var(--navy);
+ padding:14px 16px;background:linear-gradient(135deg,#fff6c8,#fff);
+ border:2px solid #ffe27a;border-radius:18px;text-align:center;margin:6px 0 12px
+}
+.pool-card{margin-top:20px}
+.mix-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.tag{background:#eef4f7;color:#24435e;padding:6px 9px;border-radius:999px;font-weight:800;font-size:13px}
+.progress{
+ height:12px;background:#e8eef4;border-radius:999px;overflow:hidden;margin:10px 0 16px
+}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width .3s ease}
+.info-strip{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px
+}
+.info-mini{padding:14px;border-radius:17px;background:#fff;border:1px solid #e2e8ef;box-shadow:0 5px 16px rgba(18,35,63,.06)}
+.info-mini b{display:block;margin-bottom:4px;color:var(--navy)}
+.music-note{font-size:13px;color:#d9ecf7;margin-top:5px}
+.hidden{display:none!important}
+.confetti{
+ position:fixed;pointer-events:none;z-index:1000;font-size:24px;animation:confetti .8s ease-out forwards
+}
+@keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(520deg)}}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .controls{justify-content:flex-start}
+ .tension-grid,.info-strip{grid-template-columns:1fr}
+ .practice,.journey{grid-template-columns:1fr}
+ .jar-card{position:relative;top:auto}
+ .verb-grid{grid-template-columns:1fr}
+ .answer-row{flex-direction:column}
+ .top{position:relative}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hero">
+    <div class="brand">
+      <h1>🍬 Grammar Candy Lab</h1>
+      <div class="stripe">5 TENSES • ONE MISSION</div>
+      <p>Click • understand • practise • collect English Candy</p>
+    </div>
+    <div class="controls">
+      <button class="control-btn" id="musicBtn">🎵 Lounge Music: OFF</button>
+      <button class="control-btn" id="resetBtn">↺ Reset Candy</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="music-note" style="max-width:1200px;margin:6px auto 0">Tip: Tap “Lounge Music” once to start the background sound. Browsers usually block automatic playback.</div>
+</header>
+
+<main>
+  <div id="tenseSections"></div>
+
+  <section id="irregular" class="active-section">
+    <div class="journey">
+      <div class="card">
+        <div class="quiz-head">
+          <div>
+            <span class="badge">🍭 IRREGULAR VERBS</span>
+            <h2>English Candy Quiz</h2>
+          </div>
+          <span class="pill">+1 right • −1 wrong</span>
+        </div>
+        <p>Complete <b>Simple Past</b> and <b>Past Participle</b>. Spelling counts!</p>
+        <div class="big-word" id="verbBase">go</div>
+        <div class="verb-grid">
+          <div>
+            <div class="verb-label">Simple Past</div>
+            <input id="verbPast" class="verb-input" autocomplete="off" placeholder="e.g. went">
+          </div>
+          <div>
+            <div class="verb-label">Past Participle</div>
+            <input id="verbPart" class="verb-input" autocomplete="off" placeholder="e.g. gone">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="primary" id="checkVerb">Check answer</button>
+          <button class="secondary" id="newVerb">New verb</button>
+        </div>
+        <div class="feedback" id="verbFeedback"></div>
+      </div>
+
+      <aside class="card jar-card">
+        <div class="jar-title">Your Candy Jar</div>
+        <div class="jar-wrap">
+          <div class="jar-lid"></div>
+          <div class="jar" id="jar"></div>
+        </div>
+        <div class="score"><span id="candyScore">0</span> 🍬<small>English Candy collected on this device</small></div>
+      </aside>
+    </div>
+
+    <div class="card pool-card">
+      <div class="quiz-head">
+        <div>
+          <span class="badge">🎯 MIXED TENSE POOL</span>
+          <h2>Which tense fits?</h2>
+        </div>
+        <button class="secondary" id="newMix">New task</button>
+      </div>
+      <div class="mix-meta" id="mixTags"></div>
+      <div class="progress"><span id="mixProgress"></span></div>
+      <div class="qtext" id="mixSentence"></div>
+      <div class="answer-row">
+        <input id="mixAnswer" autocomplete="off" placeholder="Type the correct verb form">
+        <button class="primary" id="checkMix">Check</button>
+      </div>
+      <div class="feedback" id="mixFeedback"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const tenseData = [
+  {
+    key:"simple-present", tab:"Simple Present", icon:"📅", color:"#1688b7",
+    title:"Simple Present",
+    hint:"Gewohnheiten, Fakten, regelmäßige Abläufe",
+    use:["routines and habits","facts and general truths","timetables and fixed schedules"],
+    pos:"subject + base form / -s", neg:"subject + don’t / doesn’t + base form", q:"Do / Does + subject + base form?",
+    examples:["I play badminton every Friday.","She doesn’t like spicy food.","Does he take the bus to school?"],
+    tasks:[
+      ["My brother usually ___ (watch) videos after school.","watches"],
+      ["We ___ (not / eat) breakfast at school.","don't eat"],
+      ["___ your best friend ___ (play) an instrument?","does your best friend play"],
+      ["The train ___ (leave) at 7:45 tomorrow morning.","leaves"],
+      ["My parents often ___ (work) from home.","work"],
+      ["Mia ___ (not / like) horror films.","doesn't like"]
+    ]
+  },
+  {
+    key:"present-progressive", tab:"Present Progressive", icon:"🎬", color:"#38a748",
+    title:"Present Progressive",
+    hint:"Handlungen gerade jetzt oder vorübergehende Situationen",
+    use:["actions happening now","temporary situations","things changing around now"],
+    pos:"subject + am / is / are + verb-ing", neg:"subject + am not / isn’t / aren’t + verb-ing", q:"Am / Is / Are + subject + verb-ing?",
+    examples:["I am doing my homework now.","They aren’t watching TV.","Are you listening to me?"],
+    tasks:[
+      ["Listen! Someone ___ (knock) at the door.","is knocking"],
+      ["We ___ (not / study) maths at the moment.","aren't studying"],
+      ["___ you ___ (wait) for the bus right now?","are you waiting"],
+      ["My sister ___ (work) on a new project this week.","is working"],
+      ["They ___ (not / play) football now.","aren't playing"],
+      ["Why ___ Tom ___ (laugh)?","is tom laughing"]
+    ]
+  },
+  {
+    key:"simple-past", tab:"Simple Past", icon:"📸", color:"#f27a25",
+    title:"Simple Past",
+    hint:"Abgeschlossene Handlung in der Vergangenheit",
+    use:["finished actions in the past","past events in a sequence","actions with a finished time signal"],
+    pos:"subject + past form", neg:"subject + didn’t + base form", q:"Did + subject + base form?",
+    examples:["We visited London last year.","I didn’t see the message.","Did you enjoy the film?"],
+    tasks:[
+      ["Last Saturday we ___ (visit) our cousins.","visited"],
+      ["I ___ (not / understand) the question yesterday.","didn't understand"],
+      ["___ you ___ (see) the match last night?","did you see"],
+      ["She ___ (buy) a new jacket two days ago.","bought"],
+      ["They ___ (not / go) to the party.","didn't go"],
+      ["When ___ the lesson ___ (start)?","did the lesson start"]
+    ]
+  },
+  {
+    key:"past-progressive", tab:"Past Progressive", icon:"⛈️", color:"#6751d6",
+    title:"Past Progressive",
+    hint:"Eine Handlung war zu einem bestimmten Zeitpunkt im Gange",
+    use:["an action in progress at a certain past time","the background of a story","a longer action interrupted by a shorter one"],
+    pos:"subject + was / were + verb-ing", neg:"subject + wasn’t / weren’t + verb-ing", q:"Was / Were + subject + verb-ing?",
+    examples:["I was walking home at 6.","We weren’t sleeping.","Were they waiting outside?"],
+    tasks:[
+      ["At 8 p.m. I ___ (watch) a film.","was watching"],
+      ["They ___ (not / sleep) when I called.","weren't sleeping"],
+      ["___ she ___ (wait) for you at the station?","was she waiting"],
+      ["While we ___ (walk) home, it started to rain.","were walking"],
+      ["I ___ (not / listen) when the teacher asked me.","wasn't listening"],
+      ["What ___ you ___ (do) at 10 last night?","were you doing"]
+    ]
+  },
+  {
+    key:"past-perfect", tab:"Past Perfect", icon:"🏁", color:"#b43db0",
+    title:"Past Perfect",
+    hint:"Eine Handlung war schon vor einer anderen Vergangenheitshandlung passiert",
+    use:["an action before another past action","to make the order of past events clear","often with already, before, after, never"],
+    pos:"subject + had + past participle", neg:"subject + hadn’t + past participle", q:"Had + subject + past participle?",
+    examples:["I had already left when she arrived.","He hadn’t finished his homework.","Had they met before?"],
+    tasks:[
+      ["When we arrived, the film ___ already ___ (start).","had already started"],
+      ["She was tired because she ___ (not / sleep) well.","hadn't slept"],
+      ["___ you ever ___ (see) snow before you moved there?","had you ever seen"],
+      ["They ___ (finish) dinner before the guests came.","had finished"],
+      ["I ___ never ___ (try) sushi before that day.","had never tried"],
+      ["After he ___ (lose) his key, he called his parents.","had lost"]
+    ]
+  }
+];
+
+const irregulars = [
+ ["be","was / were","been"],["become","became","become"],["begin","began","begun"],["break","broke","broken"],
+ ["bring","brought","brought"],["buy","bought","bought"],["catch","caught","caught"],["choose","chose","chosen"],
+ ["come","came","come"],["do","did","done"],["drink","drank","drunk"],["drive","drove","driven"],
+ ["eat","ate","eaten"],["fall","fell","fallen"],["feel","felt","felt"],["find","found","found"],
+ ["forget","forgot","forgotten"],["get","got","got / gotten"],["give","gave","given"],["go","went","gone"],
+ ["have","had","had"],["know","knew","known"],["leave","left","left"],["make","made","made"],
+ ["meet","met","met"],["read","read","read"],["run","ran","run"],["see","saw","seen"],
+ ["speak","spoke","spoken"],["take","took","taken"],["think","thought","thought"],["write","wrote","written"]
+];
+
+const mixPool = [
+ {s:"Every Monday, Alex ___ (take) the bus to school.", a:["takes"], tags:["Simple Present","routine"]},
+ {s:"Look! The dog ___ (run) across the football pitch.", a:["is running"], tags:["Present Progressive","right now"]},
+ {s:"Yesterday we ___ (meet) our new English teacher.", a:["met"], tags:["Simple Past","finished past"]},
+ {s:"At 9 p.m. last night, I ___ (study) for the test.", a:["was studying"], tags:["Past Progressive","at a past time"]},
+ {s:"When I got to the station, the train ___ already ___ (leave).", a:["had already left"], tags:["Past Perfect","before another past action"]},
+ {s:"My sister usually ___ (not / drink) coffee in the morning.", a:["doesn't drink","does not drink"], tags:["Simple Present","negative"]},
+ {s:"We ___ (not / watch) TV right now.", a:["aren't watching","are not watching"], tags:["Present Progressive","negative"]},
+ {s:"___ you ___ (see) the new student yesterday?", a:["did you see"], tags:["Simple Past","question"]},
+ {s:"While I ___ (cycle) home, I saw an accident.", a:["was cycling"], tags:["Past Progressive","background action"]},
+ {s:"She was nervous because she ___ never ___ (fly) before.", a:["had never flown"], tags:["Past Perfect","experience before past"]},
+ {s:"The school bus ___ (leave) at 7:20 every morning.", a:["leaves"], tags:["Simple Present","schedule"]},
+ {s:"Why ___ Tom ___ (wear) a suit today?", a:["is tom wearing"], tags:["Present Progressive","temporary"]},
+ {s:"Last weekend my friends ___ (go) hiking in the mountains.", a:["went"], tags:["Simple Past","finished action"]},
+ {s:"What ___ you ___ (do) when I called you?", a:["were you doing"], tags:["Past Progressive","question"]},
+ {s:"By the time the lesson started, Mia ___ already ___ (finish) the task.", a:["had already finished"], tags:["Past Perfect","sequence"]},
+ {s:"My parents ___ (not / work) on Sundays.", a:["don't work","do not work"], tags:["Simple Present","habit"]},
+ {s:"I ___ (write) a message at the moment. Give me one second.", a:["am writing"], tags:["Present Progressive","now"]},
+ {s:"We ___ (not / understand) the instructions yesterday.", a:["didn't understand","did not understand"], tags:["Simple Past","negative"]},
+ {s:"It ___ (rain) when the match started.", a:["was raining"], tags:["Past Progressive","background"]},
+ {s:"After they ___ (eat) dinner, they went for a walk.", a:["had eaten"], tags:["Past Perfect","earlier past"]}
+];
+
+const tabs = document.getElementById("tabs");
+const tenseSections = document.getElementById("tenseSections");
+
+function normalize(s){
+  return s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ");
+}
+function renderTense(t, idx){
+  const sec=document.createElement("section");
+  sec.id=t.key;
+  sec.dataset.key=t.key;
+  sec.innerHTML=`
+    <div class="tense-header">
+      <div>
+        <span class="badge">${t.icon} TENSE LAB ${idx+1}/5</span>
+        <h2 class="tense-title" style="color:${t.color}">${t.title}</h2>
+        <div class="german-hint">${t.hint}</div>
+      </div>
+      <div class="icon-bubble">${t.icon}</div>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-mini"><b>WHEN?</b>${t.use[0]}</div>
+      <div class="info-mini"><b>ALSO</b>${t.use[1]}</div>
+      <div class="info-mini"><b>WATCH OUT</b>${t.use[2]}</div>
+      <div class="info-mini"><b>KEY IDEA</b>Meaning first, form second.</div>
+      <div class="info-mini"><b>GOAL</b>Say it aloud after checking.</div>
+    </div>
+
+    <div class="tension-grid">
+      <div class="card form-card" style="--accent:${t.color}">
+        <h3>✅ Positive</h3>
+        <div class="pattern">${t.pos}</div>
+        <div class="example">${t.examples[0]}</div>
+      </div>
+      <div class="card form-card" style="--accent:${t.color}">
+        <h3>❌ Negative</h3>
+        <div class="pattern">${t.neg}</div>
+        <div class="example">${t.examples[1]}</div>
+      </div>
+      <div class="card form-card" style="--accent:${t.color}">
+        <h3>❓ Questions</h3>
+        <div class="pattern">${t.q}</div>
+        <div class="example">${t.examples[2]}</div>
+      </div>
+    </div>
+
+    <div class="practice">
+      <div class="card question-box">
+        <div class="quiz-head">
+          <div>
+            <span class="badge">⚡ QUICK PRACTICE</span>
+            <h3>Complete the sentence</h3>
+          </div>
+          <button class="secondary nextTenseQ">New sentence</button>
+        </div>
+        <div class="qtext tenseQ"></div>
+        <div class="answer-row">
+          <input class="tenseAnswer" autocomplete="off" placeholder="Type the correct form">
+          <button class="primary checkTense">Check</button>
+        </div>
+        <div class="feedback tenseFeedback"></div>
+      </div>
+      <div class="card tip">
+        <h3>🧠 Mini strategy</h3>
+        <ul>
+          <li>Look for a <b>time signal</b>.</li>
+          <li>Ask: routine, now, finished past, background past, or earlier past?</li>
+          <li>Build the form carefully.</li>
+          <li>Say the full sentence aloud.</li>
+        </ul>
+      </div>
+    </div>`;
+  tenseSections.appendChild(sec);
+
+  const tab=document.createElement("button");
+  tab.className="tab";
+  tab.textContent=t.tab;
+  tab.dataset.target=t.key;
+  tabs.appendChild(tab);
+
+  let current;
+  const q=sec.querySelector(".tenseQ"), ans=sec.querySelector(".tenseAnswer"), fb=sec.querySelector(".tenseFeedback");
+  function next(){
+    current=t.tasks[Math.floor(Math.random()*t.tasks.length)];
+    q.textContent=current[0]; ans.value=""; fb.textContent=""; ans.focus();
+  }
+  function check(){
+    if(!ans.value.trim()) return;
+    if(normalize(ans.value)===normalize(current[1])){
+      fb.innerHTML="✅ <span class='good'>Correct! Say the sentence aloud.</span>";
+      rewardCandy(ans);
+    }else{
+      fb.innerHTML=`❌ <span class='bad'>Not quite. Correct answer: <b>${current[1]}</b></span>`;
+      loseCandy();
+    }
+  }
+  sec.querySelector(".nextTenseQ").onclick=next;
+  sec.querySelector(".checkTense").onclick=check;
+  ans.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  next();
+}
+tenseData.forEach(renderTense);
+
+const extraTabs=[
+  ["irregular","🍭 Irregular Verbs + Mixed Pool"]
+];
+extraTabs.forEach(([target,label])=>{
+  const b=document.createElement("button");
+  b.className="tab";b.textContent=label;b.dataset.target=target;tabs.appendChild(b);
+});
+
+function showSection(id){
+  document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+  const target=document.getElementById(id);
+  if(target) target.classList.add("active");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.target===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+tabs.addEventListener("click",e=>{if(e.target.classList.contains("tab"))showSection(e.target.dataset.target)});
+showSection("simple-present");
+
+// ----- Candy Jar -----
+const jar=document.getElementById("jar");
+const scoreEl=document.getElementById("candyScore");
+let candyScore=Math.max(0,parseInt(localStorage.getItem("grammarCandy")||"0",10));
+function drawJar(){
+  scoreEl.textContent=candyScore;
+  jar.innerHTML="";
+  const maxVisible=Math.min(candyScore,36);
+  for(let i=0;i<maxVisible;i++){
+    const c=document.createElement("div");
+    c.className="candy";
+    c.textContent=["🍬","🍭","🍬","🍫"][i%4];
+    const col=i%5,row=Math.floor(i/5);
+    c.style.left=(12+col*33+(row%2)*8)+"px";
+    c.style.bottom=(10+row*27)+"px";
+    c.style.animationDelay=(Math.random()*.2)+"s";
+    jar.appendChild(c);
+  }
+  localStorage.setItem("grammarCandy",candyScore);
+}
+function confettiFrom(el){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<12;i++){
+    const p=document.createElement("div");
+    p.className="confetti";
+    p.textContent=["🍬","✨","⭐","🍭"][i%4];
+    p.style.left=(r.left+r.width/2)+"px";
+    p.style.top=(r.top+r.height/2)+"px";
+    p.style.setProperty("--dx",(Math.random()*180-90)+"px");
+    p.style.setProperty("--dy",(-80-Math.random()*130)+"px");
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),850);
+  }
+}
+function rewardCandy(el){
+  candyScore++;
+  drawJar();
+  confettiFrom(el || scoreEl);
+}
+function loseCandy(){
+  if(candyScore>0)candyScore--;
+  drawJar();
+  jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+}
+drawJar();
+
+document.getElementById("resetBtn").onclick=()=>{
+  candyScore=0;drawJar();jar.classList.add("shake");setTimeout(()=>jar.classList.remove("shake"),500);
+};
+
+// ----- Irregular verb quiz -----
+let currentVerb;
+const base=document.getElementById("verbBase"),vp=document.getElementById("verbPast"),vpart=document.getElementById("verbPart"),vfb=document.getElementById("verbFeedback");
+function nextVerb(){
+  currentVerb=irregulars[Math.floor(Math.random()*irregulars.length)];
+  base.textContent=currentVerb[0];vp.value="";vpart.value="";vfb.textContent="";vp.focus();
+}
+function accepts(value, expected){
+  return expected.split("/").map(s=>normalize(s)).includes(normalize(value));
+}
+function checkVerb(){
+  if(!vp.value.trim()||!vpart.value.trim())return;
+  const ok=accepts(vp.value,currentVerb[1])&&accepts(vpart.value,currentVerb[2]);
+  if(ok){
+    vfb.innerHTML="✅ <span class='good'>Perfect! +1 English Candy</span>";
+    rewardCandy(document.getElementById("checkVerb"));
+    setTimeout(nextVerb,650);
+  }else{
+    vfb.innerHTML=`❌ <span class='bad'>Correct: <b>${currentVerb[0]} – ${currentVerb[1]} – ${currentVerb[2]}</b>. −1 Candy</span>`;
+    loseCandy();
+  }
+}
+document.getElementById("checkVerb").onclick=checkVerb;
+document.getElementById("newVerb").onclick=nextVerb;
+vp.addEventListener("keydown",e=>{if(e.key==="Enter")vpart.focus()});
+vpart.addEventListener("keydown",e=>{if(e.key==="Enter")checkVerb()});
+nextVerb();
+
+// ----- Mixed pool -----
+let currentMix, mixCount=0;
+const mixSentence=document.getElementById("mixSentence"),mixAnswer=document.getElementById("mixAnswer"),mixFeedback=document.getElementById("mixFeedback"),mixTags=document.getElementById("mixTags"),mixProgress=document.getElementById("mixProgress");
+function newMix(){
+  let candidate;
+  do{candidate=mixPool[Math.floor(Math.random()*mixPool.length)]}while(candidate===currentMix && mixPool.length>1);
+  currentMix=candidate;
+  mixSentence.textContent=currentMix.s;
+  mixAnswer.value="";mixFeedback.textContent="";
+  mixTags.innerHTML=currentMix.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+  mixAnswer.focus();
+}
+function checkMix(){
+  if(!mixAnswer.value.trim())return;
+  const ok=currentMix.a.some(a=>normalize(a)===normalize(mixAnswer.value));
+  if(ok){
+    mixFeedback.innerHTML="✅ <span class='good'>Correct! +1 English Candy</span>";
+    rewardCandy(document.getElementById("checkMix"));
+    mixCount++;
+    mixProgress.style.width=Math.min(100,(mixCount%10)*10)+"%";
+    setTimeout(newMix,650);
+  }else{
+    mixFeedback.innerHTML=`❌ <span class='bad'>Try again. Correct answer: <b>${currentMix.a[0]}</b>. −1 Candy</span>`;
+    loseCandy();
+  }
+}
+document.getElementById("newMix").onclick=newMix;
+document.getElementById("checkMix").onclick=checkMix;
+mixAnswer.addEventListener("keydown",e=>{if(e.key==="Enter")checkMix()});
+newMix();
+
+// ----- Lounge music via Web Audio API -----
+let audioCtx=null,musicOn=false,timer=null,nextBeat=0;
+const musicBtn=document.getElementById("musicBtn");
+const chordProg=[
+  [261.63,329.63,392.00,493.88], // Cmaj7
+  [220.00,261.63,329.63,392.00], // Am7
+  [174.61,220.00,261.63,349.23], // Fmaj7-ish
+  [196.00,246.94,293.66,392.00]  // G6
+];
+let chordIndex=0;
+function softTone(freq,start,dur,vol=.018,type="sine"){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(vol,start+.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(start);osc.stop(start+dur+.05);
+}
+function noiseHit(start,vol=.012){
+  const len=audioCtx.sampleRate*.08;
+  const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
+  const src=audioCtx.createBufferSource(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+  src.buffer=buf;filter.type="lowpass";filter.frequency.value=1200;gain.gain.value=vol;
+  src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start(start);
+}
+function scheduleMusic(){
+  if(!musicOn)return;
+  const now=audioCtx.currentTime;
+  while(nextBeat<now+1.4){
+    const chord=chordProg[chordIndex%chordProg.length];
+    chord.forEach((f,i)=>softTone(f/2,nextBeat,2.1,.008+i*.002,i%2?"triangle":"sine"));
+    softTone(chord[0]/4,nextBeat,1.4,.022,"sine");
+    noiseHit(nextBeat+.6,.006);
+    noiseHit(nextBeat+1.2,.004);
+    chordIndex++;
+    nextBeat+=2.4;
+  }
+}
+async function toggleMusic(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")await audioCtx.resume();
+  musicOn=!musicOn;
+  musicBtn.textContent=musicOn?"🎵 Lounge Music: ON":"🎵 Lounge Music: OFF";
+  if(musicOn){
+    nextBeat=audioCtx.currentTime+.05;
+    scheduleMusic();
+    timer=setInterval(scheduleMusic,500);
+  }else{
+    clearInterval(timer);timer=null;
+  }
+}
+musicBtn.onclick=toggleMusic;
+</script>
+</body>
+</html>
